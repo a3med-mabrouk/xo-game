@@ -30,8 +30,19 @@ function checkWinner() {
         ) {
             gameActive = false;
             statusText.textContent = `Player ${gameBoard[a]} Wins!`;
+
+            combination.forEach(index => {
+                cells[index].style.background = "#86efac";
+            });
+
             return true;
         }
+    }
+
+    if (!gameBoard.includes("")) {
+        gameActive = false;
+        statusText.textContent = "It's a Draw!";
+        return true;
     }
 
     return false;
@@ -63,6 +74,7 @@ function restartGame() {
 
     cells.forEach(cell => {
         cell.textContent = "";
+        cell.style.background = "white";
     });
 
     statusText.textContent = "Player X's Turn";
