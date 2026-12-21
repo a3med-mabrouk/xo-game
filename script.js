@@ -19,6 +19,24 @@ const winningCombinations = [
     [2, 4, 6]
 ];
 
+function checkWinner() {
+    for (let combination of winningCombinations) {
+        const [a, b, c] = combination;
+
+        if (
+            gameBoard[a] !== "" &&
+            gameBoard[a] === gameBoard[b] &&
+            gameBoard[b] === gameBoard[c]
+        ) {
+            gameActive = false;
+            statusText.textContent = `Player ${gameBoard[a]} Wins!`;
+            return true;
+        }
+    }
+
+    return false;
+}
+
 function handleCellClick(event) {
     const cell = event.target;
     const index = cell.dataset.index;
@@ -30,8 +48,11 @@ function handleCellClick(event) {
     gameBoard[index] = currentPlayer;
     cell.textContent = currentPlayer;
 
-    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    if (checkWinner()) {
+        return;
+    }
 
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
     statusText.textContent = `Player ${currentPlayer}'s Turn`;
 }
 
