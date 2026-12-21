@@ -24,6 +24,20 @@ function handleCellClick(event) {
     statusText.textContent = `Player ${currentPlayer}'s Turn`;
 }
 
+function restartGame() {
+    currentPlayer = "X";
+    gameActive = true;
+    gameBoard = ["", "", "", "", "", "", "", "", ""];
+
+    cells.forEach(cell => {
+        cell.textContent = "";
+    });
+
+    statusText.textContent = "Player X's Turn";
+}
+
 cells.forEach(cell => {
     cell.addEventListener("click", handleCellClick);
 });
+
+restartButton.addEventListener("click", restartGame);
